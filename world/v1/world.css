@@ -34,7 +34,7 @@ header a{text-decoration:none;font-weight:500;font-size:18px}
 #rail span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none}
 #rail:hover span,#rail button:focus-visible span{opacity:1;transform:none}
 #rail [aria-current]::after{width:30px;opacity:1}
-#rail{transition:opacity .3s}#rail.rest:not(:hover):not(:focus-within){opacity:0}@media(hover:none){#rail.rest{pointer-events:none}}
+#rail{transition:opacity .3s}@media(hover:hover){#rail.rest:not(:hover):not(:has(:focus-visible)){opacity:0}}@media(hover:none){#rail.rest:not(:has(:focus-visible)){opacity:0;pointer-events:none}} /* hidden or usable, never seen but dead */
 main{position:relative;z-index:2;pointer-events:none}
 section{min-height:calc(var(--h)*1vh)}
 .card{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:18px;width:min(430px,38vw);margin-left:max(4vw,20px);padding:90px 0 60px;opacity:var(--a,0);will-change:opacity}
@@ -54,7 +54,7 @@ h2{font-size:clamp(32px,3.3vw,48px);line-height:1.06;font-weight:500;letter-spac
 #load{position:fixed;inset:0;z-index:8;background:#E4E8EA;transition:opacity .9s,visibility .9s;touch-action:none}
 #load .card{--a:1}#load i{position:absolute;left:0;right:0;top:-1.5px;height:2.5px}#load b{display:block;height:100%;background:#33608C;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 body.ready #load{opacity:0;visibility:hidden}
-body.flat #world,body.flat #rail,body.flat #labels{display:none}body.flat section{min-height:0}body.flat .card{position:static;min-height:0;opacity:1;width:min(640px,90vw);padding:56px 0 0}body.flat main,body.flat .card a{pointer-events:auto}body.flat .slim h2{text-shadow:none}body.flat{padding-bottom:80px}body.flat header{position:static}body.flat header::before,body.flat .go{display:none}body.flat #refusals{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;padding-left:1.3em;display:grid;gap:6px}
+body.flat #world,body.flat #rail,body.flat #labels,body.flat #scrim{display:none}body.flat section{min-height:0}body.flat .card{position:static;min-height:0;opacity:1;width:min(640px,90vw);padding:56px 0 0}body.flat main,body.flat .card a{pointer-events:auto}body.flat .slim h2{text-shadow:none}body.flat{padding-bottom:80px}body.flat header{position:static}body.flat header::before,body.flat .go{display:none}body.flat #refusals{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;padding-left:1.3em;display:grid;gap:6px}
 @media(max-aspect-ratio:105/100){
   body{font-size:17px}.mail a{font-size:clamp(17px,5.4vw,20px)}
   .card,.hero,.slim,.narrow{width:auto;margin:0 max(5vw,18px);justify-content:flex-end;padding:0 0 max(5vh,34px);gap:12px;min-height:100svh}
