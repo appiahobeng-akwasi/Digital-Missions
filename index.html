@@ -35,7 +35,7 @@
 <script>
 /* Nobody is left on the loading screen: if the 3D fails or takes too long, the same page is shown as plain text */
 (function(d,w){var b=d.body,left=25;
-w.dmText=function(why){if(b.classList.contains('flat'))return;b.classList.add('flat','ready');b.classList.remove('dark');[].forEach.call(d.querySelectorAll('[inert]'),function(e){e.removeAttribute('inert')});if(why&&w.console)console.info(String(why.message||why))};
+w.dmText=function(why){if(b.classList.contains('flat'))return;b.classList.add('flat','ready');b.classList.remove('dark');d.documentElement.classList.remove('night');d.querySelector('meta[name=theme-color]').content='#E4E8EA';[].forEach.call(d.querySelectorAll('[inert]'),function(e){e.removeAttribute('inert')});if(why&&w.console)console.info(String(why.message||why))};
 w.addEventListener('error',function(e){if(!b.classList.contains('ready')&&/\/world\//.test(e.filename||''))w.dmText('The 3D could not start')});
 (function tick(){if(b.classList.contains('ready'))return;if(!d.hidden&&--left<0)return w.dmText('The 3D took too long to load');setTimeout(tick,1000)})()})(document,window)
 </script>
