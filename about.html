@@ -21,7 +21,7 @@ a{color:var(--blue);text-underline-offset:3px}:focus-visible{outline:2px solid v
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,20px);border-bottom:1px solid var(--line)}
 .top a{color:inherit;text-decoration:none;font-weight:500}.top nav{display:flex;gap:22px}.top nav a{color:var(--blue)}
 .wrap{display:grid;grid-template-columns:210px minmax(0,740px);gap:0 72px;padding:clamp(32px,5vw,72px) max(5vw,20px) 96px;max-width:1160px;margin:auto}
-aside{font-size:15px}aside nav{height:100%}aside ol{position:sticky;top:28px;list-style:none;margin:0;padding:0;display:grid;gap:10px}aside a{color:var(--mute);text-decoration:none}aside a:hover{color:var(--ink);text-decoration:underline}
+aside{font-size:15px}aside nav{height:100%}.top a{white-space:nowrap}@media(max-width:479px){.top .wide{display:none}}aside ol{position:sticky;top:28px;list-style:none;margin:0;padding:0;display:grid;gap:10px}aside a{color:var(--mute);text-decoration:none}aside a:hover{color:var(--ink);text-decoration:underline}
 h1{font-size:clamp(32px,4.2vw,46px);line-height:1.08;font-weight:500;letter-spacing:-.018em;margin:0 0 20px;text-wrap:balance}
 h2{font-size:27px;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:64px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
 h3{font-size:18px;font-weight:600;margin:28px 0 2px}p{margin:0 0 14px}.lead{font-size:20px;line-height:1.5}.role,.note{color:var(--mute);font-size:15px}
@@ -35,7 +35,7 @@ table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;margin
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><a href="/">Digital Missions</a><nav aria-label="Primary"><a href="/">3D site</a><a href="/funders">Funders</a><a href="/contact">Contact</a></nav></header>
+<header class="top"><a href="/">Digital Missions</a><nav aria-label="Primary"><a href="/">3D site</a><a class="wide" href="/funders">Funders</a><a href="/contact">Contact</a></nav></header>
 <div class="wrap">
 <aside><nav aria-label="On this page"><ol><li><a href="#what">What we do</a></li><li><a href="#build">What we build</a></li><li><a href="#how">How we work</a></li><li><a href="#lines">Our red lines</a></li><li><a href="#where">Where we operate</a></li><li><a href="#funding">Funders and frameworks</a></li><li><a href="#evidence">Our reasoning</a></li><li><a href="#team">Team</a></li><li><a href="#contact">Contact</a></li></ol></nav></aside>
 <main id="main">
