@@ -3066,7 +3066,7 @@ html.motion-paused::view-transition-new(root) { animation: none; }
 
 /* --- Cards: a soft light follows the cursor ----------------------------- */
 
-@media (pointer: fine) {
+@media (hover: hover) and (pointer: fine) {
   .motion [data-reveal] {
     background-image: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px),
       color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 70%);
@@ -3098,7 +3098,10 @@ html.motion-paused::view-transition-new(root) { animation: none; }
 /* --- Buttons lean toward the pointer ------------------------------------ */
 
 .motion .btn {
-  transition: transform .45s var(--ease-out), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: transform 220ms var(--ease-out), background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.btn:active {
+  transform: scale(0.97);
 }
 
 /* --- Live indicator on the active phase --------------------------------- */
@@ -3294,7 +3297,7 @@ html.motion.motion-paused .plate:not(.is-drawn) > :not(title):not(.fx) { opacity
 
 /* --- Rows without inline padding keep the light but lose the outline ----- */
 
-@media (pointer: fine) {
+@media (hover: hover) and (pointer: fine) {
   .motion .audience:hover,
   .motion .post-row:hover { box-shadow: none; }
 }
@@ -3314,7 +3317,7 @@ html.motion.motion-paused .plate:not(.is-drawn) > :not(title):not(.fx) { opacity
 
 /* --- Prohibitions never take the accent ------------------------------------ */
 
-@media (pointer: fine) {
+@media (hover: hover) and (pointer: fine) {
   .motion [data-reveal]:has(.redline-glyph) {
     background-image: radial-gradient(280px circle at var(--mx, -400px) var(--my, -400px),
       color-mix(in srgb, var(--color-text) 5%, transparent), transparent 70%);

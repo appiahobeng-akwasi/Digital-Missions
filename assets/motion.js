@@ -112,10 +112,10 @@
         node.style.transformBox = 'fill-box';
         node.style.transformOrigin = 'center';
         a = node.animate(
-          [{ opacity: 0, transform: 'scale(0)' },
-           { opacity: 1, transform: 'scale(1.5)', offset: 0.55 },
+          [{ opacity: 0, transform: 'scale(0.82)' },
+           { opacity: 1, transform: 'scale(1.12)', offset: 0.55 },
            { opacity: 1, transform: 'scale(1)' }],
-          { duration: 520, delay: t + o.dur * 0.35, easing: EASE_OUT, fill: 'backwards' });
+          { duration: 420, delay: t + o.dur * 0.35, easing: EASE_OUT, fill: 'backwards' });
       } else if (node.getAttribute('stroke-dasharray') || !node.getTotalLength) {
         a = node.animate([{ opacity: 0 }, { opacity: 1 }],
           { duration: o.dur, delay: t, easing: 'linear', fill: 'backwards' });
@@ -797,12 +797,23 @@
   function spotlight() {
     if (!finePointer.matches) return;
     document.querySelectorAll('[data-reveal]').forEach((item) => {
+      let rect = null, raf = 0, cx = 0, cy = 0;
+      const flush = () => {
+        raf = 0;
+        if (!rect) return;
+        item.style.setProperty('--mx', `${(cx - rect.left).toFixed(1)}px`);
+        item.style.setProperty('--my', `${(cy - rect.top).toFixed(1)}px`);
+      };
+      item.addEventListener('pointerenter', () => { rect = item.getBoundingClientRect(); }, { passive: true });
       item.addEventListener('pointermove', (e) => {
-        const r = item.getBoundingClientRect();
-        item.style.setProperty('--mx', `${e.clientX - r.left}px`);
-        item.style.setProperty('--my', `${e.clientY - r.top}px`);
+        if (e.pointerType !== 'mouse') return;
+        if (!rect) rect = item.getBoundingClientRect();
+        cx = e.clientX; cy = e.clientY;
+        if (!raf) raf = requestAnimationFrame(flush);
       }, { passive: true });
       item.addEventListener('pointerleave', () => {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        rect = null;
         item.style.removeProperty('--mx');
         item.style.removeProperty('--my');
       });
@@ -826,19 +837,22 @@
       cross.append(h, v);
       svg.append(cross);
       const k = fig.classList.contains('hero-plate') ? 7 : 9;
+      let rect = null, raf = 0, cx = 0, cy = 0;
       const off = () => {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        rect = null;
         svg.style.transform = '';
         cross.classList.remove('is-on');
         if (bar && bar.coords) bar.coords(null);
       };
-      fig.addEventListener('pointermove', (e) => {
-        if (quiet() || e.pointerType !== 'mouse') { off(); return; }
-        const r = fig.getBoundingClientRect();
-        const w = r.width;
+      const flush = () => {
+        raf = 0;
+        if (!rect || quiet()) { off(); return; }
+        const w = rect.width;
         const hgt = w * (vb.height / vb.width);
-        const fx = (e.clientX - r.left) / w;
-        const fy = (e.clientY - r.top) / hgt;
-        if (fy > 1) { off(); return; }
+        const fx = (cx - rect.left) / w;
+        const fy = (cy - rect.top) / hgt;
+        if (fy > 1 || fy < 0 || fx < 0 || fx > 1) { off(); return; }
         svg.style.transform = `perspective(900px) rotateY(${((fx - 0.5) * k).toFixed(2)}deg) rotateX(${(-(fy - 0.5) * k).toFixed(2)}deg)`;
         const x = vb.x + fx * vb.width;
         const y = vb.y + fy * vb.height;
@@ -847,7 +861,14 @@
         v.setAttribute('x1', x); v.setAttribute('x2', x);
         cross.classList.add('is-on');
         if (bar && bar.coords) bar.coords(`X ${Math.round(x)} \u00b7 Y ${Math.round(y)}`);
-      });
+      };
+      fig.addEventListener('pointerenter', () => { rect = fig.getBoundingClientRect(); }, { passive: true });
+      fig.addEventListener('pointermove', (e) => {
+        if (quiet() || e.pointerType !== 'mouse') { off(); return; }
+        if (!rect) rect = fig.getBoundingClientRect();
+        cx = e.clientX; cy = e.clientY;
+        if (!raf) raf = requestAnimationFrame(flush);
+      }, { passive: true });
       fig.addEventListener('pointerleave', off);
     });
   }
@@ -855,14 +876,26 @@
   function magnetic() {
     if (!finePointer.matches) return;
     document.querySelectorAll('.btn').forEach((b) => {
+      let rect = null, raf = 0, cx = 0, cy = 0;
+      const flush = () => {
+        raf = 0;
+        if (!rect || quiet()) { b.style.transform = ''; return; }
+        const dx = (cx - (rect.left + rect.width / 2)) * 0.16;
+        const dy = (cy - (rect.top + rect.height / 2)) * 0.28;
+        b.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      };
+      b.addEventListener('pointerenter', () => { rect = b.getBoundingClientRect(); }, { passive: true });
       b.addEventListener('pointermove', (e) => {
         if (quiet() || e.pointerType !== 'mouse') { b.style.transform = ''; return; }
-        const r = b.getBoundingClientRect();
-        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
-        const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
-        b.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        if (!rect) rect = b.getBoundingClientRect();
+        cx = e.clientX; cy = e.clientY;
+        if (!raf) raf = requestAnimationFrame(flush);
+      }, { passive: true });
+      b.addEventListener('pointerleave', () => {
+        if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        rect = null;
+        b.style.transform = '';
       });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
     });
   }
 
