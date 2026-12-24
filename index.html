@@ -23,11 +23,22 @@
 
 <header>
   <a class="brand" href="/">Digital Missions</a>
-  <a class="read" href="/about">About</a>
+  <span class="tools"><button type="button" class="pause" aria-pressed="false" aria-label="Pause motion" title="Pause motion"></button><a class="read" href="/about">About</a></span>
 </header>
 <nav id="rail" aria-label="Chapters"></nav>
 
-<div id="load" role="status"><p>Digital Missions</p><i><b></b></i><span>Building the model</span><a href="/about">Read About instead</a></div>
+<div id="load"><div class="card hero">
+    <div class="h1">We build the foundational data infrastructure African governments need to act on their own problems.</div>
+    <p>Donors fund vision. Ministers commission strategies. The systems themselves are rarely built. We are the team that builds them, starting in West Africa.</p>
+    <p class="go"><span><i><b></b></i><span role="status">Building the 3D model</span></span></p>
+</div></div>
+<script>
+/* Nobody is left on the loading screen: if the 3D fails or takes too long, the same page is shown as plain text */
+(function(d,w){var b=d.body,left=25;
+w.dmText=function(why){if(b.classList.contains('flat'))return;b.classList.add('flat','ready');b.classList.remove('dark');[].forEach.call(d.querySelectorAll('[inert]'),function(e){e.removeAttribute('inert')});if(why&&w.console)console.info(String(why.message||why))};
+w.addEventListener('error',function(e){if(!b.classList.contains('ready')&&/\/world\//.test(e.filename||''))w.dmText('The 3D could not start')});
+(function tick(){if(b.classList.contains('ready'))return;if(!d.hidden&&--left<0)return w.dmText('The 3D took too long to load');setTimeout(tick,1000)})()})(document,window)
+</script>
 
 <main>
 <section data-name="Start" style="--h:170">
@@ -66,7 +77,7 @@
 </section>
 <section data-name="Handover" style="--h:260">
   <div class="card">
-    <h2>Then we leave. It keeps running.</h2>
+    <h2>Built to keep running after we leave.</h2>
     <p>Every mission must leave the state more capable, more sovereign, and more in control of its own infrastructure than we found it.</p>
   </div>
 </section>
@@ -81,13 +92,13 @@
 <section data-name="Red lines" style="--h:560">
   <div class="card slim">
     <h2>Seven things we refuse, in advance</h2>
-    <ol class="sr" id="refusals"></ol>
+    <ol class="sr" id="refusals"><li>No surveillance of journalists, opposition, civil society, or peaceful protest.</li><li>No autonomous AI deciding citizens&rsquo; rights, benefits, or freedoms.</li><li>No predictive policing or social scoring.</li><li>No generative AI that impersonates people or institutions.</li><li>No systems that deny entitlements or enable extrajudicial action.</li><li>No biometric data on children outside child-protection contexts.</li><li>No work for sanctioned regimes, armed groups, or surveillance vendors.</li></ol>
     <p><a href="/our-red-lines">Read them in full</a></p>
   </div>
 </section>
 <section data-name="Territory" style="--h:290">
   <div class="card narrow">
-    <h2>West Africa first. The continent in time.</h2>
+    <h2>West Africa first.<br>The continent in time.</h2>
     <p>We start in the twelve ECOWAS member states. East Africa is next, Southern Africa is planned, and North and Central Africa are on the horizon.</p>
     <p class="small">Membership as of 29 January 2025. The links between capitals are illustrative: the regional exchange we intend to help build, not one that exists today.</p>
   </div>
@@ -97,11 +108,11 @@
     <h2>Bring us in.</h2>
     <p>Commission a recce, make us your local implementation partner, or send us a procurement reference. We respond to every serious inquiry.</p>
     <p class="mail"><a href="mailto:hello@digitalmissions.technology">hello@digitalmissions.technology</a></p>
-    <p class="links"><a href="/about">About</a><a href="/our-red-lines">Red lines</a><a href="/funders">Funders</a><a href="/reasoning">Our reasoning</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
+    <p class="links"><a href="/about">About</a><a href="/what-we-do">What we do</a><a href="/how-we-work">How we work</a><a href="/our-red-lines">Red lines</a><a href="/where-we-operate">Where we operate</a><a href="/funders">Funders</a><a href="/reasoning">Our reasoning</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></p>
   </div>
 </section>
 </main>
-<script type="module" src="/world/v1/main.js" onerror="document.body.className='flat ready'"></script>
-<noscript><style>#load,#rail,canvas,.go{display:none}section{min-height:0!important}header{position:static!important}.card{position:static!important;min-height:0!important;opacity:1!important;padding:56px 0 0!important}</style></noscript>
+<script type="module" src="/world/v1/main.js" onerror="dmText('The 3D could not be loaded')"></script>
+<noscript><style>#load,#rail,canvas,.go,.pause{display:none!important}section{min-height:0!important}header{position:static!important}.card{position:static!important;min-height:0!important;opacity:1!important;width:min(640px,90vw)!important;padding:56px 0 0!important}#refusals{position:static!important;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;padding-left:1.3em}</style></noscript>
 </body>
 </html>

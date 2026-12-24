@@ -464,8 +464,9 @@ em, i { font-style: italic; }
   background: var(--color-accent);
 }
 
-@media (min-width: 880px) {
+@media (min-width: 940px) {
   .primary-nav { display: block; }
+  .primary-nav a { white-space: nowrap; }
   .mobile-nav-toggle { display: none; }
 }
 
@@ -474,7 +475,7 @@ em, i { font-style: italic; }
   display: block;
 }
 
-@media (min-width: 880px) {
+@media (min-width: 940px) {
   .mobile-nav { display: none; }
 }
 

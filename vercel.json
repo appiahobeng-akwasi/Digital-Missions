@@ -26,6 +26,18 @@
       ]
     },
     {
+      "source": "/world/v1/main.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/world/v1/world.css",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
       "source": "/assets/styles.css",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=300, must-revalidate" }
