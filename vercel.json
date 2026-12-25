@@ -59,7 +59,7 @@
       ]
     },
     {
-      "source": "/world/v1/main.js",
+      "source": "/world/v2/main.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "source": "/world/v1/boot.js",
+      "source": "/world/v2/boot.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -77,7 +77,7 @@
       ]
     },
     {
-      "source": "/world/v1/world.css",
+      "source": "/world/v2/world.css",
       "headers": [
         {
           "key": "Cache-Control",
